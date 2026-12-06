@@ -10,6 +10,8 @@ memecoins, DePIN, AI, gaming, liquid staking, infrastructure — are heating up,
 which are cooling off, how much risk appetite the ecosystem has right now, and
 which individual tokens are moving most.
 
+**Live demo:** https://fanchengzhi286-eng.github.io/solana-narrative-radar/ · **Repository:** https://github.com/fanchengzhi286-eng/solana-narrative-radar
+
 ## What it shows
 
 - **Risk gauge (0–100)** — a single risk-on/risk-off reading computed from
@@ -299,7 +301,12 @@ native tokens were de-listed to "Other" with reasons, a no-key demo mode
 chart's sample was widened from 2 to 5 constituents per narrative, the
 risk gauge's label layout was fixed at extreme scores, and a Node test
 suite for `logic.js` was added. Screenshots were re-shot from the fixed
-build afterwards (see above). Still to do: demo video, public GitHub
-publishing.
+build afterwards (see above). Public GitHub publishing is done — the
+repository is live at
+https://github.com/fanchengzhi286-eng/solana-narrative-radar — and so is
+the live demo, served from GitHub Pages at
+https://fanchengzhi286-eng.github.io/solana-narrative-radar/. Still to
+do: the demo video and the final submission, due by Dec 16, 07:59
+Beijing time.
 
 Nothing in this app is financial advice.
