@@ -1,0 +1,12 @@
+# Local secrets — never commit
+config.js
+.env
+.env.*
+!.env.example
+
+# Dependencies (the app itself is dependency-free; tests run on plain Node)
+node_modules/
+
+# OS / editor noise
+.DS_Store
+*.log
