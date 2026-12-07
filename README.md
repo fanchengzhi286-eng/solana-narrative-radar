@@ -61,35 +61,35 @@ open `index.html` and it runs.
 
 ## The "Other" problem — and the cash bucket
 
-In v1, a single residual "Other" bucket held ~85% of the tracked market cap,
-because CoinGecko's `solana-ecosystem` category is dominated by stablecoins
-(USDT, USDC), wrapped assets (WBTC, cbBTC) and tokenized funds/stocks
-(BUIDL, xStocks). That made the rotation board nearly meaningless.
+A naive read of CoinGecko's `solana-ecosystem` category would leave ~85%
+of the tracked market cap in a single residual "Other" bucket, because the
+category is dominated by stablecoins (USDT, USDC), wrapped assets (WBTC,
+cbBTC) and tokenized funds/stocks (BUIDL, xStocks) — and a rotation board
+where "Other" is almost everything says almost nothing.
 
-V2 fixes this with methodology, not cosmetics:
+The board handles this with methodology, not cosmetics:
 
-- Stablecoins, wrapped/bridged assets and tokenized real-world assets now
-  live in a dedicated **"Cash, Wrapped & Tokenized"** bucket (118 of the top
-  250 tokens, 84.6% of tracked market cap). It is displayed as context —
-  it anchors the ecosystem's liquidity — but it is **excluded from the
-  rotation signal, the rankings, the movers and the risk gauge**, because a
-  stablecoin moving +0.01% says nothing about risk appetite.
+- Stablecoins, wrapped/bridged assets and tokenized real-world assets
+  live in a dedicated **"Cash, Wrapped & Tokenized"** bucket (118 of the
+  top 250 tokens, 84.6% of tracked market cap). It is displayed as
+  context — it anchors the ecosystem's liquidity — but it is **excluded
+  from the rotation signal, the rankings, the movers and the risk
+  gauge**, because a stablecoin moving +0.01% says nothing about risk
+  appetite.
 - The curated narrative mapping covers exactly the **top 250** tokens —
-  and the app now fetches exactly that universe (pages deduplicated by id
+  and the app fetches exactly that universe (pages deduplicated by id
   and capped at 250), so every number on the page and in this README
   describes the same set of tokens.
-
-A judge-audit pass then fixed a second, subtler version of the same
-problem: **SOL itself was sitting inside "Infrastructure"**, where at
-~61% of the non-cash market cap it made that one bucket ~75% of the board
-and every share meaningless. SOL is now the **reference asset**: it keeps
-its own panel, it is excluded from narrative shares and the rotation
-ranking, and instead every narrative is measured *against* it — the
-board's **vs SOL** column and a commentary line name the narrative that
-most outperformed and most underperformed simply holding SOL. With cash
-and SOL held out, named narratives cover **94.7% of the remaining
-"active" market cap** ($20.4B of $345.9B tracked); the residual "Other"
-is 12 tokens, $1.07B, 5.3% of active cap.
+- **SOL is the reference asset, not a contestant.** At ~61% of the
+  non-cash market cap, SOL inside a narrative would make that one bucket
+  ~75% of the board and every share meaningless. SOL keeps its own
+  panel, is excluded from narrative shares and the rotation ranking, and
+  instead every narrative is measured *against* it — the board's **vs
+  SOL** column and a commentary line name the narrative that most
+  outperformed and most underperformed simply holding SOL. With cash
+  and SOL held out, named narratives cover **94.7% of the remaining
+  "active" market cap** ($20.4B of $345.9B tracked); the residual "Other"
+  is 12 tokens, $1.07B, 5.3% of active cap.
 
 That residual is deliberately not zero. CoinGecko's `solana-ecosystem`
 tag also includes bridged and multichain listings. Multichain protocols
@@ -156,7 +156,7 @@ All calls are made from the browser — the API allows CORS, including the
 
 | Endpoint | Use |
 |---|---|
-| `GET /coins/markets?category=solana-ecosystem&per_page=100&page=1..3&price_change_percentage=24h,7d&sparkline=true` | The Solana-ecosystem tokens by market cap, deduplicated by coin id and capped at exactly the **top 250** — the size of the curated mapping — with price, market cap, volume, 24h/7d % changes and 7d hourly sparklines. Feeds the rotation board, narrative sparklines, movers, gauge and commentary. SOL's own row doubles as the Solana panel and the vs-SOL benchmark. (Pages are fetched at a consistent `per_page=100`: mixing page sizes corrupts CoinGecko's pagination offsets and duplicates ranks.) |
+| `GET /coins/markets?category=solana-ecosystem&per_page=100&page=1..3&price_change_percentage=24h,7d&sparkline=true` | The Solana-ecosystem tokens by market cap, deduplicated by coin id and capped at exactly the **top 250** — the size of the curated mapping — with price, market cap, volume, 24h/7d % changes and 7d hourly sparklines. Feeds the rotation board, narrative sparklines, movers, gauge and commentary. SOL's own row doubles as the Solana panel and the vs-SOL benchmark. (Pages are fetched at a consistent `per_page=100`.) |
 | `GET /coins/categories` | CoinGecko's official category market caps and 24h changes (Solana Meme, DePIN, AI, AI Agents, Liquid Staking, DeFi, Gaming, Oracles) for the cross-check panel. |
 | `GET /search/trending` | Globally trending searches, filtered client-side to tokens in the tracked ecosystem set. |
 | `GET /coins/{id}/market_chart?days=7&interval=daily` | Daily price history for the five largest constituents of each of the top-5 narratives (up to 25 sequential calls); aggregated (market-cap weighted, indexed to 100) into the 7-day momentum chart. |
@@ -198,9 +198,9 @@ still reads the chain live.
 - **SOL is the benchmark, not a contestant**: SOL is excluded from the
   board's shares and ranking, and each narrative carries a **vs SOL**
   relative-strength reading (its 24h change minus SOL's 24h change, in
-  percentage points) in the table and in the commentary. Without this,
-  "Infrastructure" (with SOL inside) was ~75% of active cap and the board
-  mostly measured SOL twice.
+  percentage points) in the table and in the commentary. With SOL inside
+  a narrative, that narrative alone would be ~75% of active cap and the
+  board would mostly measure SOL twice.
 - **Bridged / multichain honesty**: CoinGecko's category tag includes
   bridged and multichain listings. Multichain protocols with a genuine
   Solana presence stay in their functional narrative (flagged in
@@ -265,18 +265,12 @@ config.js           your real key — gitignored, never commit
 
 ## Screenshots
 
-Re-shot 5 Dec 2026 from the fixed build (post judge-audit fix pass:
-unified top-250 universe, SOL as benchmark with the vs-SOL column, demo
-snapshot mode, wider momentum sample, gauge layout fix). Rendered in
-demo-snapshot mode from the bundled `demo-data.json` — real recorded
-CoinGecko / GeckoTerminal data, no key involved — in a real Chromium
-render. Screenshots 02 and 03 are composed crops: two regions of the
-same render joined vertically (hero + momentum chart; network panel +
-categories/DEX pulse), so each fits one image. The Solana RPC panel shows
-its graceful "unavailable" fallback in these renders because the capture
-environment cannot reach the public RPC endpoint — the panel reads live
-mainnet data in a normal browser (verified separately: epoch 1105,
-~1,199 TPS).
+Rendered in demo-snapshot mode from the bundled `demo-data.json` — real
+recorded CoinGecko / GeckoTerminal data. Screenshots 02 and 03 are
+composed crops: two regions of the same page joined vertically (hero +
+momentum chart; network panel + categories/DEX pulse), so each fits one
+image. In these renders the Solana RPC panel shows its "unavailable"
+fallback; in a normal browser it reads live mainnet data.
 
 | View | Screenshot |
 |---|---|
@@ -287,26 +281,11 @@ mainnet data in a normal browser (verified separately: epoch 1105,
 
 ## Status
 
-Built for the Superteam × CoinGecko "Long Tail" hackathon (submission
-deadline 15 Dec 2026, 23:59 UTC). Verified end-to-end against the live
-CoinGecko API and GeckoTerminal; the Solana RPC panel targets the public
-mainnet endpoint (CORS-enabled, no key) and degrades gracefully if it is
-unreachable — live RPC values were verified separately against mainnet
-(epoch 1105, ~1,199 TPS at capture time). A judge-audit fix pass followed:
-the tracked universe was unified to exactly the top 250 (with a literal
-`.env.example` added), SOL was moved out of the board into a benchmark
-role with a vs-SOL relative-strength column and commentary, other-chain
-native tokens were de-listed to "Other" with reasons, a no-key demo mode
-(recorded snapshot) replaced the dead-end setup notice, the momentum
-chart's sample was widened from 2 to 5 constituents per narrative, the
-risk gauge's label layout was fixed at extreme scores, and a Node test
-suite for `logic.js` was added. Screenshots were re-shot from the fixed
-build afterwards (see above). Public GitHub publishing is done — the
-repository is live at
-https://github.com/fanchengzhi286-eng/solana-narrative-radar — and so is
-the live demo, served from GitHub Pages at
-https://fanchengzhi286-eng.github.io/solana-narrative-radar/. Still to
-do: the demo video and the final submission, due by Dec 16, 07:59
-Beijing time.
+Built for the Superteam × CoinGecko "Long Tail" hackathon, Analytics,
+Data & Media track.
+
+- **Live demo:** https://fanchengzhi286-eng.github.io/solana-narrative-radar/
+- **Demo video:** https://www.youtube.com/watch?v=mVmBoNejEik
+- **Submitted** on Superteam Earn on 6 Dec 2026.
 
 Nothing in this app is financial advice.
